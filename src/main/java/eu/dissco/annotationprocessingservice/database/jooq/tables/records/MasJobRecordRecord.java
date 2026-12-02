@@ -8,12 +8,11 @@ import eu.dissco.annotationprocessingservice.database.jooq.enums.ErrorCode;
 import eu.dissco.annotationprocessingservice.database.jooq.enums.JobState;
 import eu.dissco.annotationprocessingservice.database.jooq.enums.MjrTargetType;
 import eu.dissco.annotationprocessingservice.database.jooq.tables.MasJobRecord;
-
-import java.time.Instant;
-
 import org.jooq.JSONB;
 import org.jooq.Record1;
 import org.jooq.impl.UpdatableRecordImpl;
+
+import java.time.Instant;
 
 
 /**
@@ -245,6 +244,6 @@ public class MasJobRecordRecord extends UpdatableRecordImpl<MasJobRecordRecord> 
         setError(error);
         setExpiresOn(expiresOn);
         setErrorMessage(errorMessage);
-        resetChangedOnNotNull();
+        resetTouchedOnNotNull();
     }
 }
