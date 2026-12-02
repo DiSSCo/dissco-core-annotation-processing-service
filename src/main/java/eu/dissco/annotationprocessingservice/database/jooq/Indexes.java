@@ -6,7 +6,6 @@ package eu.dissco.annotationprocessingservice.database.jooq;
 
 import eu.dissco.annotationprocessingservice.database.jooq.tables.Annotation;
 import eu.dissco.annotationprocessingservice.database.jooq.tables.DigitalSpecimen;
-
 import org.jooq.Index;
 import org.jooq.OrderField;
 import org.jooq.impl.DSL;
@@ -29,4 +28,5 @@ public class Indexes {
     public static final Index ANNOTATION_STATUS_INDEX = Internal.createIndex(DSL.name("annotation_status_index"), Annotation.ANNOTATION, new OrderField[] { Annotation.ANNOTATION.TARGET_ID, Annotation.ANNOTATION.ANNOTATION_STATUS }, false);
     public static final Index DIGITAL_SPECIMEN_CREATED_IDX = Internal.createIndex(DSL.name("digital_specimen_created_idx"), DigitalSpecimen.DIGITAL_SPECIMEN, new OrderField[] { DigitalSpecimen.DIGITAL_SPECIMEN.CREATED }, false);
     public static final Index DIGITAL_SPECIMEN_PHYSICAL_SPECIMEN_ID_IDX = Internal.createIndex(DSL.name("digital_specimen_physical_specimen_id_idx"), DigitalSpecimen.DIGITAL_SPECIMEN, new OrderField[] { DigitalSpecimen.DIGITAL_SPECIMEN.PHYSICAL_SPECIMEN_ID }, false);
+    public static final Index DIGITAL_SPECIMEN_SOURCE_SYSTEM_ID_INDEX = Internal.createIndex(DSL.name("digital_specimen_source_system_id_index"), DigitalSpecimen.DIGITAL_SPECIMEN, new OrderField[]{DigitalSpecimen.DIGITAL_SPECIMEN.SOURCE_SYSTEM_ID}, false);
 }
