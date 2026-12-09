@@ -75,5 +75,6 @@ create table digital_specimen
     deleted                timestamp with time zone,
     data                   jsonb,
     original_data          jsonb,
-    modified               timestamp with time zone
+    modified timestamp with time zone,
+    col_id   text
 );

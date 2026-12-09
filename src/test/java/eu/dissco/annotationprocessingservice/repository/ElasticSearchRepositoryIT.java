@@ -1,16 +1,6 @@
 package eu.dissco.annotationprocessingservice.repository;
 
 
-import static eu.dissco.annotationprocessingservice.TestUtils.ID;
-import static eu.dissco.annotationprocessingservice.TestUtils.ID_ALT;
-import static eu.dissco.annotationprocessingservice.TestUtils.MAPPER;
-import static eu.dissco.annotationprocessingservice.TestUtils.TARGET_ID;
-import static eu.dissco.annotationprocessingservice.TestUtils.givenAnnotationBatchMetadataTwoParam;
-import static eu.dissco.annotationprocessingservice.TestUtils.givenAnnotationProcessed;
-import static eu.dissco.annotationprocessingservice.TestUtils.givenElasticDocument;
-import static eu.dissco.annotationprocessingservice.TestUtils.givenSearchParamCountry;
-import static org.assertj.core.api.Assertions.assertThat;
-
 import co.elastic.clients.elasticsearch.ElasticsearchClient;
 import co.elastic.clients.elasticsearch.core.BulkRequest;
 import co.elastic.clients.json.jackson.Jackson3JsonpMapper;
@@ -21,22 +11,22 @@ import eu.dissco.annotationprocessingservice.domain.AnnotationTargetType;
 import eu.dissco.annotationprocessingservice.properties.ElasticSearchProperties;
 import eu.dissco.annotationprocessingservice.schema.AnnotationBatchMetadata;
 import eu.dissco.annotationprocessingservice.schema.SearchParam;
-import java.io.IOException;
-import java.time.Duration;
-import java.util.Base64;
-import java.util.List;
 import org.apache.hc.core5.http.Header;
 import org.apache.hc.core5.http.HttpHost;
 import org.apache.hc.core5.http.message.BasicHeader;
-import org.junit.jupiter.api.AfterAll;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import org.testcontainers.elasticsearch.ElasticsearchContainer;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.utility.DockerImageName;
 import tools.jackson.databind.JsonNode;
+
+import java.io.IOException;
+import java.time.Duration;
+import java.util.Base64;
+import java.util.List;
+
+import static eu.dissco.annotationprocessingservice.TestUtils.*;
+import static org.assertj.core.api.Assertions.assertThat;
 
 @Testcontainers
 class ElasticSearchRepositoryIT {
@@ -63,7 +53,7 @@ class ElasticSearchRepositoryIT {
         .encodeToString((ELASTICSEARCH_USERNAME + ":" + ELASTICSEARCH_PASSWORD).getBytes());
 
     restClient = Rest5Client.builder(
-            new HttpHost("https", "localhost", container.getMappedPort(9200)))
+                    new HttpHost("https", container.getHost(), container.getMappedPort(9200)))
         .setDefaultHeaders(new Header[]{new BasicHeader("Authorization", "Basic " + creds)})
         .setSSLContext(container.createSslContextFromCa()).build();
 

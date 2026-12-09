@@ -7,27 +7,15 @@ package eu.dissco.annotationprocessingservice.database.jooq.tables;
 import eu.dissco.annotationprocessingservice.database.jooq.Keys;
 import eu.dissco.annotationprocessingservice.database.jooq.Public;
 import eu.dissco.annotationprocessingservice.database.jooq.tables.records.AnnotationBatchRecordRecord;
+import org.jooq.*;
+import org.jooq.impl.DSL;
+import org.jooq.impl.Internal;
+import org.jooq.impl.SQLDataType;
+import org.jooq.impl.TableImpl;
 
 import java.time.Instant;
 import java.util.Collection;
 import java.util.UUID;
-
-import org.jooq.Condition;
-import org.jooq.Field;
-import org.jooq.Name;
-import org.jooq.PlainSQL;
-import org.jooq.QueryPart;
-import org.jooq.SQL;
-import org.jooq.Schema;
-import org.jooq.Select;
-import org.jooq.Stringly;
-import org.jooq.Table;
-import org.jooq.TableField;
-import org.jooq.TableOptions;
-import org.jooq.UniqueKey;
-import org.jooq.impl.DSL;
-import org.jooq.impl.SQLDataType;
-import org.jooq.impl.TableImpl;
 
 
 /**
@@ -172,7 +160,7 @@ public class AnnotationBatchRecord extends TableImpl<AnnotationBatchRecordRecord
      */
     @Override
     public AnnotationBatchRecord where(Condition condition) {
-        return new AnnotationBatchRecord(getQualifiedName(), aliased() ? this : null, null, condition);
+        return new AnnotationBatchRecord(getQualifiedName(), aliased() ? this : null, null, Internal.condition(this, condition));
     }
 
     /**
@@ -239,7 +227,7 @@ public class AnnotationBatchRecord extends TableImpl<AnnotationBatchRecordRecord
      * Create an inline derived table from this table
      */
     @Override
-    public AnnotationBatchRecord whereExists(Select<?> select) {
+    public AnnotationBatchRecord whereExists(TableLike<?> select) {
         return where(DSL.exists(select));
     }
 
@@ -247,7 +235,7 @@ public class AnnotationBatchRecord extends TableImpl<AnnotationBatchRecordRecord
      * Create an inline derived table from this table
      */
     @Override
-    public AnnotationBatchRecord whereNotExists(Select<?> select) {
+    public AnnotationBatchRecord whereNotExists(TableLike<?> select) {
         return where(DSL.notExists(select));
     }
 }

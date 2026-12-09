@@ -1,18 +1,8 @@
 package eu.dissco.annotationprocessingservice.service;
 
-import static eu.dissco.annotationprocessingservice.TestUtils.MAPPER;
-import static eu.dissco.annotationprocessingservice.TestUtils.givenAnnotationEventBatchEnabled;
-import static eu.dissco.annotationprocessingservice.TestUtils.givenAnnotationProcessed;
-import static eu.dissco.annotationprocessingservice.TestUtils.givenTombstoneAnnotation;
-import static eu.dissco.annotationprocessingservice.schema.Annotation.OaMotivation.OA_EDITING;
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.BDDMockito.given;
-
-import com.fasterxml.jackson.core.JsonProcessingException;
 import eu.dissco.annotationprocessingservice.domain.ProcessedAnnotationBatch;
 import eu.dissco.annotationprocessingservice.properties.RabbitMqProperties;
 import eu.dissco.annotationprocessingservice.schema.CreateUpdateTombstoneEvent;
-import java.io.IOException;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
@@ -22,8 +12,15 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.amqp.rabbit.connection.CachingConnectionFactory;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
-import org.testcontainers.containers.RabbitMQContainer;
 import org.testcontainers.junit.jupiter.Testcontainers;
+import org.testcontainers.rabbitmq.RabbitMQContainer;
+
+import java.io.IOException;
+
+import static eu.dissco.annotationprocessingservice.TestUtils.*;
+import static eu.dissco.annotationprocessingservice.schema.Annotation.OaMotivation.OA_EDITING;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.BDDMockito.given;
 
 @Testcontainers
 @ExtendWith(MockitoExtension.class)
@@ -84,7 +81,7 @@ class RabbitMqPublisherServiceTest {
   }
 
   @Test
-  void testPublishCreateEvent() throws JsonProcessingException {
+  void testPublishCreateEvent() {
     // Given
     given(provenanceService.generateCreateEvent(givenAnnotationProcessed())).willReturn(
         new CreateUpdateTombstoneEvent().withId(ID));
@@ -99,7 +96,7 @@ class RabbitMqPublisherServiceTest {
   }
 
   @Test
-  void testPublishUpdateEvent() throws JsonProcessingException {
+  void testPublishUpdateEvent() {
     // Given
     var updatedAnnotation = givenAnnotationProcessed().withOaMotivation(OA_EDITING);
     given(provenanceService.generateUpdateEvent(updatedAnnotation,
@@ -115,7 +112,7 @@ class RabbitMqPublisherServiceTest {
   }
 
   @Test
-  void testPublishTombstoneAnnotation() throws JsonProcessingException {
+  void testPublishTombstoneAnnotation() {
     // Given
     given(provenanceService.generateTombstoneEvent(givenTombstoneAnnotation(),
         givenAnnotationProcessed())).willReturn(new CreateUpdateTombstoneEvent().withId(ID));
@@ -144,7 +141,7 @@ class RabbitMqPublisherServiceTest {
   }
 
   @Test
-  void testPublishBatchAnnotation() throws JsonProcessingException {
+  void testPublishBatchAnnotation() {
     // Given
     var eventMessage = givenAnnotationEventBatchEnabled();
 

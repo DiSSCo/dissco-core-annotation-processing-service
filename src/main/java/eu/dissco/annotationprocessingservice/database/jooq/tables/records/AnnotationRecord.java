@@ -6,13 +6,12 @@ package eu.dissco.annotationprocessingservice.database.jooq.tables.records;
 
 import eu.dissco.annotationprocessingservice.database.jooq.enums.AnnotationStatusEnum;
 import eu.dissco.annotationprocessingservice.database.jooq.tables.Annotation;
-
-import java.time.Instant;
-import java.util.UUID;
-
 import org.jooq.JSONB;
 import org.jooq.Record1;
 import org.jooq.impl.UpdatableRecordImpl;
+
+import java.time.Instant;
+import java.util.UUID;
 
 
 /**
@@ -274,6 +273,6 @@ public class AnnotationRecord extends UpdatableRecordImpl<AnnotationRecord> {
         setTargetId(targetId);
         setData(data);
         setAnnotationStatus(annotationStatus);
-        resetChangedOnNotNull();
+        resetTouchedOnNotNull();
     }
 }
